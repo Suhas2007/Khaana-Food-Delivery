@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FoodExpress</title>
+    <style>
+        /* Modern Reset & Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.50)),
+                url('biryani_bg.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Card Container */
+        .login-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .brand-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff5200; /* Signature Food Delivery Orange */
+            margin-bottom: 10px;
+        }
+
+        .login-card h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff5200;
+            background: #fffafa;
+        }
+
+        /* Button Styling */
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #ff5200;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #e64a00;
+            transform: translateY(-2px);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer Links */
+        .footer-options {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .footer-options a {
+            color: #ff5200;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-options a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-logo">FoodExpress</div>
+        <h2>Welcome Back</h2>
+        <p>Login to track your order</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <!-- Added an id to the input -->
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <!-- Added an id to the input -->
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <div class="footer-options">
+            <p>New to FoodExpress? <a href="register.html">Create Account</a></p>
+            <p style="margin-top: 10px;"><a href="#" style="font-weight: 400; color: #777;">Forgot Password?</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handler with database backend interaction
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                // Send a POST request to our node server (fixed URL)
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                // Redirect user to home page on success
+                if (result.success) {
+                    window.location.href = 'home.html';
+                } else {
+                    alert('❌ ' + result.message);
+                }
+            } catch (error) {
+                console.error("Fetch error:", error);
+                alert('⚠️ Failed to connect to the server. Is it running?');
+            }
+        });
+    </script>
+
+</body>
+</html>
